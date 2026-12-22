@@ -1,0 +1,91 @@
+wait 9000
+shot title
+SPACE
+wait 1000
+ESC
+wait 6500
+SPACE
+wait 300
+zone at NA_HALL1 3
+wait 2500
+SPACE
+wait 300
+shot walk
+zone at STAIR 0
+wait 900
+shot stairnum
+RIGHT
+wait 900
+shot stair
+zone at SHED_DOOR 1
+wait 600
+shot shed
+SPACE
+wait 500
+shot page
+SPACE
+wait 400
+R
+wait 700
+shot watch
+wait 3500
+zone at PO2 3
+wait 1000
+shot pool
+zone at AE2 1
+wait 1000
+shot aero
+zone at CI3 1
+wait 1000
+shot city
+zone at MA1 1
+wait 1000
+shot mall
+zone at DIV3 1
+wait 1000
+shot causeway
+zone at VAL2 0
+wait 1000
+shot garden
+zone at FR_LIVING 1
+wait 1000
+shot house
+zone BACK
+wait 800
+hold UP 900
+zone goto driver 2.8
+wait 300
+shot back
+zone goto page7 2.6
+hold LEFT 900
+hold UP 900
+shot gallery
+zone SAND
+wait 800
+hold UP 900
+shot sand
+zone at SHED_SIDE 1
+wait 400
+zone lucid 70
+UP
+wait 1200
+shot car
+ESC
+wait 500
+zone at NA_KITCHEN 2
+zone time 455
+wait 200
+RIGHT
+wait 1500
+shot other
+zone para 70
+wait 9500
+shot para
+LEFT
+wait 1500
+shot confront
+wait 6000
+state
+zone end
+wait 1200
+shot card

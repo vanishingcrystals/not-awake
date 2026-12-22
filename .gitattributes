@@ -1,0 +1,6 @@
+* text=auto
+*.bas text eol=crlf
+*.cls text eol=crlf
+*.xlsm binary
+*.png binary
+*.wav binary

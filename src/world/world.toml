@@ -1,0 +1,740 @@
+# NOT AWAKE - world data
+# Read by gen_views.jl (cameras, scenes), build_workbook.py (WORLD/ZONES/PAGES
+# sheets) and, through those sheets, by the game at run time.
+#
+# Axes: N = +z, E = +x, S = -z, W = -x, y up (POV-Ray).
+# Exits:  NODE        walk there
+#         ""          wall (may still link, see link_chance)
+#         @ZONE       always links to that zone
+#         !fall       end of the night
+#         !down !up   the stairwell decision
+#         !car        get into the car
+#         !wake       get out of bed (morning only)
+# mood:   [upper(+)/downer(-), dynamic(+)/static(-)]
+# text:   what you see when you look closer (SPACE). Blank = nothing to say.
+# music:  the piece that plays over the place's ambience (see musicsynth.f90).
+#         After 4:30 every place plays mus_hollow instead.
+
+[camera]
+eye = 1.52
+hfov = 80.0
+width = 640
+height = 480
+screen_w = 320
+screen_h = 240
+
+# places
+[[zone]]
+id = "FLAT"
+name = "Flat 3C"
+include = "zone_na.inc"
+link_chance = 0.10
+ambient = "amb_na"
+music = ""
+ramps = "all"
+
+[[zone]]
+id = "STAIR"
+name = "Stairwell"
+include = "zone_stair.inc"
+link_chance = 0.0
+ambient = "amb_stair"
+music = ""
+ramps = "0125"
+
+[[zone]]
+id = "SHED"
+name = "The shed"
+include = "zone_shed.inc"
+link_chance = 0.0
+ambient = "amb_shed"
+music = "mus_hollow"
+ramps = "0146"
+
+[[zone]]
+id = "FRONT"
+name = "Hollins Road"
+include = "zone_front.inc"
+link_chance = 0.14
+ambient = "amb_front"
+music = "mus_lull"
+ramps = "01356"
+
+[[zone]]
+id = "BACK"
+name = "Back of the house"
+include = ""
+link_chance = 0.0
+ambient = "amb_back"
+music = ""
+ramps = "012"
+
+[[zone]]
+id = "POOL"
+name = "Baths"
+include = "zone_pool.inc"
+link_chance = 0.12
+ambient = "amb_pool"
+music = "mus_drift"
+ramps = "0245"
+
+[[zone]]
+id = "AERO"
+name = "Green Hill"
+include = "zone_aero.inc"
+link_chance = 0.12
+ambient = "amb_aero"
+music = "mus_glass"
+ramps = "02345"
+
+[[zone]]
+id = "CITY"
+name = "Kasumi-cho"
+include = "zone_city.inc"
+link_chance = 0.08
+ambient = "amb_city"
+music = "mus_hollow"
+ramps = "01346"
+
+[[zone]]
+id = "MALL"
+name = "Arcadia Centre"
+include = "zone_mall.inc"
+link_chance = 0.10
+ambient = "amb_mall"
+music = ""
+ramps = "01235"
+
+[[zone]]
+id = "DIV"
+name = "Causeway"
+include = "zone_div.inc"
+link_chance = 0.10
+ambient = "amb_div"
+music = "mus_glass"
+ramps = "03456"
+
+[[zone]]
+id = "VAL"
+name = "Garden"
+include = "zone_val.inc"
+link_chance = 0.16
+ambient = "amb_val"
+music = "mus_drift"
+ramps = "012356"
+
+[[zone]]
+id = "SAND"
+name = "Sandpit"
+include = ""
+link_chance = 0.0
+ambient = "amb_sand"
+music = "mus_lull"
+ramps = "01345"
+
+[[zone]]
+id = "NULL"
+name = "Bed"
+include = "zone_null.inc"
+link_chance = 0.0
+ambient = "amb_null"
+music = ""
+ramps = "0146"
+
+# FLAT 3C
+[[node]]
+id = "NA_BED"
+zone = "FLAT"
+pos = [0.0, 0.45]
+mood = [-1, -2]
+exits = { N = "NA_HALL1", E = "@DIV", S = "", W = "@SAND" }
+text.N = "The bedroom door's open wider than you left it."
+text.E = "The blinds are broken on one side, so the street lamp gets in."
+text.S = "Your bed. The sheets are still warm."
+text.W = "You left the telly on with the sound down. It's showing cartoons."
+
+[[node]]
+id = "NA_HALL1"
+zone = "FLAT"
+pos = [0.0, 2.6]
+mood = [-1, -1]
+exits = { N = "NA_HALL2", E = "NA_BATH", S = "NA_BED", W = "" }
+text.N = "The hall, only longer."
+text.E = "Bathroom light's on."
+text.S = ""
+text.W = "A framed photo of this hallway, taken from about where you're standing."
+
+[[node]]
+id = "NA_HALL2"
+zone = "FLAT"
+pos = [0.0, 5.0]
+mood = [-1, 0]
+exits = { N = "NA_DOOR", E = "@FRONT", S = "NA_HALL1", W = "NA_KITCHEN" }
+text.N = ""
+text.E = "There's a door painted on the wallpaper, and the paint's still wet."
+text.S = ""
+text.W = "The kitchen. You can hear the fridge."
+
+[[node]]
+id = "NA_DOOR"
+zone = "FLAT"
+pos = [0.0, 7.2]
+mood = [0, 1]
+exits = { N = "@STAIR", E = "", S = "NA_HALL2", W = "" }
+text.N = "The front door. The stairs go down to the yard, and Dad's shed is on the other side of it."
+text.E = "Dad's red coat with the hood. You brought it home after the funeral and haven't touched it since."
+text.S = ""
+text.W = "A row of light switches. You've never worked out what most of them are for."
+
+[[node]]
+id = "NA_BATH"
+zone = "FLAT"
+pos = [1.9, 2.6]
+mood = [0, -1]
+exits = { N = "@POOL", E = "", S = "", W = "NA_HALL1" }
+text.N = "Someone's run a bath and it looks far too deep."
+text.E = "Mirror."
+text.S = "Shampoo and things, turned round so you can't read the labels."
+text.W = ""
+
+[[node]]
+id = "NA_KITCHEN"
+zone = "FLAT"
+pos = [-2.0, 5.0]
+mood = [-1, -1]
+exits = { N = "", E = "NA_HALL2", S = "", W = "@CITY" }
+text.N = "The kitchen clock is ticking, but the hands have come off."
+text.E = ""
+text.S = "Somebody's made two cups of tea."
+text.W = "There are lights outside the kitchen window, a long way out."
+
+# STAIRWELL
+# One landing, drawn again for every floor. The floor number is painted on by
+# the game. Something is different on some floors.
+[[node]]
+id = "STAIR"
+zone = "STAIR"
+pos = [0.0, 0.0]
+mood = [-1, -1]
+exits = { N = "!down", E = "", S = "!up", W = "" }
+text.N = "Down."
+text.E = "Flat B. They've got the telly on."
+text.S = "Stairs going back up."
+text.W = "The floor number is painted on the wall under the window."
+
+# THE SHED
+[[node]]
+id = "SHED_DOOR"
+zone = "SHED"
+pos = [0.0, -2.75]
+mood = [-1, -2]
+exits = { N = "SHED_SIDE", E = "", S = "@FLAT", W = "" }
+text.N = "The Panther. Dad kept a sheet over it for eighteen years."
+text.E = "Dad's workbench. He never threw anything out. The thermometer's at minus two."
+text.S = "The yard, and the back of the flats. Your window is the one with the light off."
+text.W = "The hook where he used to hang his coat."
+
+[[node]]
+id = "SHED_SIDE"
+zone = "SHED"
+pos = [-1.9, 2.3]
+mood = [-1, -1]
+exits = { N = "", E = "!car", S = "SHED_DOOR", W = "" }
+text.N = "There's a badge on the boot that says WESTWINDS."
+text.E = "The driver's door isn't locked."
+text.S = ""
+text.W = "There's frost on the inside of the wall."
+
+# HOLLINS ROAD (front rooms)
+[[node]]
+id = "FR_LIVING"
+zone = "FRONT"
+pos = [0.0, 0.0]
+mood = [1, -2]
+exits = { N = "FR_DINING", E = "", S = "", W = "FR_HALL" }
+text.N = "Dining room."
+text.E = "Net curtains. It's so bright outside you can't see the road."
+text.S = "The test card with the girl on it."
+text.W = ""
+
+[[node]]
+id = "FR_DINING"
+zone = "FRONT"
+pos = [0.0, 3.5]
+mood = [0, -2]
+exits = { N = "", E = "FR_KITCHEN", S = "FR_LIVING", W = "" }
+text.N = "Your nan had plates like these and nobody was allowed to use them."
+text.E = ""
+text.S = ""
+text.W = "Family photos. The faces are blurred, but it's the same grey car in all of them."
+
+[[node]]
+id = "FR_KITCHEN"
+zone = "FRONT"
+pos = [3.75, 3.5]
+mood = [1, -1]
+exits = { N = "@VAL", E = "", S = "", W = "FR_DINING" }
+text.N = "Everything looks green through the back door."
+text.E = "A fridge with alphabet magnets on it."
+text.S = "A man on the radio is reading out numbers."
+text.W = ""
+
+[[node]]
+id = "FR_HALL"
+zone = "FRONT"
+pos = [-3.75, 0.0]
+mood = [0, 0]
+exits = { N = "FR_KIDS", E = "FR_LIVING", S = "@CITY", W = "" }
+text.N = "It looks like the bedroom you had when you were little, but this was never your house."
+text.E = ""
+text.S = "The front door. It's raining out there, and there's a shop sign lit up in Japanese."
+text.W = "The upstairs light doesn't work."
+
+[[node]]
+id = "FR_KIDS"
+zone = "FRONT"
+pos = [-3.75, 3.5]
+mood = [1, 1]
+exits = { N = "@SAND", E = "", S = "FR_HALL", W = "" }
+text.N = "There's sand all over the bottom of the wardrobe."
+text.E = "Bunk beds."
+text.S = ""
+text.W = "Kids' drawings: a house, a sun, some flowers, Dad's car."
+
+# BATHS (pool rooms)
+[[node]]
+id = "PO1"
+zone = "POOL"
+pos = [0.0, 0.0]
+mood = [0, -2]
+exits = { N = "PO2", E = "", S = "", W = "" }
+text.N = "The water only comes up to your ankles. It's warm."
+text.E = ""
+text.S = "The way you came in isn't there."
+text.W = ""
+
+[[node]]
+id = "PO2"
+zone = "POOL"
+pos = [0.0, 4.0]
+mood = [1, -2]
+exits = { N = "PO3", E = "", S = "PO1", W = "" }
+text.N = ""
+text.E = "There must be windows up there somewhere."
+text.S = ""
+text.W = "There's a stone head sitting in the lane pool, about as tall as you are."
+
+[[node]]
+id = "PO3"
+zone = "POOL"
+pos = [0.0, 8.0]
+mood = [1, -1]
+exits = { N = "", E = "PO4", S = "PO2", W = "@CITY" }
+text.N = ""
+text.E = ""
+text.S = ""
+text.W = "The deep end. If you listen there's traffic noise coming up through the water."
+
+[[node]]
+id = "PO4"
+zone = "POOL"
+pos = [4.0, 8.0]
+mood = [1, 0]
+exits = { N = "PO5", E = "", S = "", W = "PO3" }
+text.N = ""
+text.E = "Changing cubicles. They're all engaged."
+text.S = ""
+text.W = ""
+
+[[node]]
+id = "PO5"
+zone = "POOL"
+pos = [4.0, 12.0]
+mood = [2, 1]
+exits = { N = "@AERO", E = "", S = "PO4", W = "" }
+text.N = "The bottom of the water slide, with daylight coming down it."
+text.E = ""
+text.S = ""
+text.W = "The pool rules. NO RUNNING, NO DIVING, NO WAKING."
+
+# GREEN HILL (aero)
+[[node]]
+id = "AE1"
+zone = "AERO"
+pos = [0.0, 0.0]
+mood = [2, 0]
+exits = { N = "AE2", E = "", S = "", W = "" }
+text.N = "It looks like the background on the computers at school."
+text.E = "Big soap bubbles."
+text.S = ""
+text.W = ""
+
+[[node]]
+id = "AE2"
+zone = "AERO"
+pos = [0.0, 6.0]
+mood = [2, 1]
+exits = { N = "AE5", E = "AE3", S = "AE1", W = "" }
+text.N = ""
+text.E = "A glass dome with a tree in it."
+text.S = ""
+text.W = "Fish, swimming about in the air."
+
+[[node]]
+id = "AE3"
+zone = "AERO"
+pos = [6.0, 6.0]
+mood = [2, 0]
+exits = { N = "", E = "", S = "", W = "AE2" }
+text.N = "It smells of new plastic in here."
+text.E = ""
+text.S = ""
+text.W = ""
+
+[[node]]
+id = "AE5"
+zone = "AERO"
+pos = [0.0, 12.0]
+mood = [1, 1]
+exits = { N = "", E = "", S = "AE2", W = "@FLAT" }
+text.N = "A lake. It's so still you can't tell where the sky starts."
+text.E = "A big chrome ball. You can see yourself in it."
+text.S = ""
+text.W = "There's a window in the middle of the grass, and that's your bedroom through it."
+
+# KASUMI-CHO (city)
+[[node]]
+id = "CI1"
+zone = "CITY"
+pos = [0.0, 0.0]
+mood = [-1, 1]
+exits = { N = "CI2", E = "", S = "", W = "" }
+text.N = "You wait for the green man even though there aren't any cars."
+text.E = "The vending machine's sold out of everything except corn soup."
+text.S = "You can't see anything for fog. It sounds like the sea's over there."
+text.W = ""
+
+[[node]]
+id = "CI2"
+zone = "CITY"
+pos = [0.0, 5.0]
+mood = [-1, 1]
+exits = { N = "CI5", E = "CI3", S = "CI1", W = "CI4" }
+text.N = "The station."
+text.E = "Under the flyover."
+text.S = ""
+text.W = "An alley with a yellow light at the far end."
+
+[[node]]
+id = "CI3"
+zone = "CITY"
+pos = [5.0, 5.0]
+mood = [-2, 0]
+exits = { N = "CI6", E = "!car", S = "", W = "CI2" }
+text.N = ""
+text.E = "Dad's car. The bonnet's warm, so somebody's been driving it."
+text.S = ""
+text.W = ""
+
+[[node]]
+id = "CI4"
+zone = "CITY"
+pos = [-5.0, 5.0]
+mood = [-1, -1]
+exits = { N = "", E = "CI2", S = "", W = "@BACK" }
+text.N = ""
+text.E = ""
+text.S = ""
+text.W = "There's no handle on the door, but it's open a crack. You can see yellow wallpaper."
+
+[[node]]
+id = "CI5"
+zone = "CITY"
+pos = [0.0, 10.0]
+mood = [-1, 2]
+exits = { N = "@STAIR", E = "CI6", S = "CI2", W = "" }
+text.N = "Steps down to the platforms. The walls are painted the same as the stairs at home."
+text.E = ""
+text.S = ""
+text.W = "The timetable. The last train was at 4:10."
+
+[[node]]
+id = "CI6"
+zone = "CITY"
+pos = [5.0, 10.0]
+mood = [0, 1]
+exits = { N = "@MALL", E = "", S = "CI3", W = "CI5" }
+text.N = "There's a shopping centre over the road, and it's open."
+text.E = ""
+text.S = ""
+text.W = ""
+
+# ARCADIA CENTRE (the mall, inside the city)
+[[node]]
+id = "MA1"
+zone = "MALL"
+pos = [0.0, 0.0]
+mood = [0, -1]
+exits = { N = "MA2", E = "", S = "@CITY", W = "" }
+text.N = "The main part of the shopping centre. They've got music on."
+text.E = "A clothes shop with the shutter half down. All the dummies are turned round except one."
+text.S = "The doors you came in by. It's still foggy."
+text.W = "A map of the shops. YOU ARE HERE is marked in three places."
+
+[[node]]
+id = "MA2"
+zone = "MALL"
+pos = [0.0, 6.0]
+mood = [0, 1]
+exits = { N = "MA3", E = "MA4", S = "MA1", W = "MA5" }
+text.N = "The escalator is nearly as steep as a ladder."
+text.E = "The arcade."
+text.S = ""
+text.W = "This half of the centre closed down years ago."
+
+[[node]]
+id = "MA3"
+zone = "MALL"
+pos = [0.0, 12.0]
+level = 6.0
+mood = [1, 0]
+exits = { N = "", E = "MA6", S = "MA2", W = "" }
+text.N = "The food court. People have left their trays on the tables."
+text.E = "The lift."
+text.S = "The escalator back down."
+text.W = "The announcements are hard to make out. One of them might have been for you."
+
+[[node]]
+id = "MA4"
+zone = "MALL"
+pos = [6.0, 6.0]
+mood = [2, 2]
+exits = { N = "", E = "", S = "", W = "MA2" }
+text.N = "A claw machine with one toy rabbit in it."
+text.E = "All the games have got your bedroom on the screen."
+text.S = "The prize counter. That's your old library card, on the bottom shelf."
+text.W = ""
+
+[[node]]
+id = "MA5"
+zone = "MALL"
+pos = [-6.0, 6.0]
+mood = [-2, -2]
+exits = { N = "", E = "MA2", S = "", W = "@POOL" }
+text.N = "The fountain's been turned off. It's got a statue of a whale in it."
+text.E = ""
+text.S = "The cinema. There's nothing in the poster frame."
+text.W = "The toilets. It's tiled as far back as you can see."
+
+[[node]]
+id = "MA6"
+zone = "MALL"
+pos = [6.0, 12.0]
+level = 6.0
+mood = [0, 2]
+exits = { N = "!lift", E = "", S = "", W = "MA3" }
+text.N = "The lift hasn't got any walls, just a floor and two buttons."
+text.E = ""
+text.S = ""
+text.W = ""
+
+# CAUSEWAY
+[[node]]
+id = "DIV1"
+zone = "DIV"
+pos = [0.0, 0.0]
+mood = [1, 0]
+exits = { N = "DIV2", E = "!fall", S = "@FLAT", W = "!fall" }
+text.N = "A tiled path with nothing holding it up."
+text.E = "You look over the edge and can't see the ground."
+text.S = "That's your bedroom window, from outside."
+text.W = ""
+
+[[node]]
+id = "DIV2"
+zone = "DIV"
+pos = [0.0, 5.0]
+mood = [1, 1]
+exits = { N = "DIV3", E = "!fall", S = "DIV1", W = "!fall" }
+text.N = "Street lamps. They're on, even though it's day."
+text.E = "There's a huge ring in the sky."
+text.S = ""
+text.W = "There's an upside-down house over there with the kitchen light on."
+
+[[node]]
+id = "DIV3"
+zone = "DIV"
+pos = [0.0, 10.0]
+mood = [2, 1]
+exits = { N = "DIV4", E = "!fall", S = "DIV2", W = "!fall" }
+text.N = "There's something up there the size of a tower block."
+text.E = "An old sailing ship, going along in the sky."
+text.S = ""
+text.W = ""
+
+[[node]]
+id = "DIV4"
+zone = "DIV"
+pos = [0.0, 15.0]
+mood = [2, 2]
+exits = { N = "DIV5", E = "!fall", S = "DIV3", W = "!fall" }
+text.N = "An archway."
+text.E = ""
+text.S = "The lamps behind you have gone off."
+text.W = "It's pink as far as you can see."
+
+[[node]]
+id = "DIV5"
+zone = "DIV"
+pos = [0.0, 20.0]
+mood = [1, 2]
+exits = { N = "@AERO", E = "!fall", S = "DIV4", W = "!fall" }
+text.N = "It's very bright in there."
+text.E = "If you stepped off here you'd probably wake up."
+text.S = ""
+text.W = ""
+
+# GARDEN
+[[node]]
+id = "VAL1"
+zone = "VAL"
+pos = [0.0, 0.0]
+mood = [1, -1]
+exits = { N = "VAL3", E = "VAL2", S = "", W = "" }
+text.N = "The water in the fountain goes up and stays up."
+text.E = "This tree is made of stairs."
+text.S = "A bus stop. You can't read the timetable."
+text.W = ""
+
+[[node]]
+id = "VAL2"
+zone = "VAL"
+pos = [4.0, 0.0]
+mood = [1, 0]
+exits = { N = "VAL4", E = "@DIV", S = "", W = "VAL1" }
+text.N = "A garden chair as big as a house."
+text.E = "There's a gap in the hedge."
+text.S = "The moon looks like the kitchen clock."
+text.W = ""
+
+[[node]]
+id = "VAL3"
+zone = "VAL"
+pos = [0.0, 4.0]
+mood = [0, -1]
+exits = { N = "", E = "VAL4", S = "VAL1", W = "@BACK" }
+text.N = ""
+text.E = ""
+text.S = ""
+text.W = "There's a door standing on its own in the middle of the lawn."
+
+[[node]]
+id = "VAL4"
+zone = "VAL"
+pos = [4.0, 4.0]
+mood = [1, 1]
+exits = { N = "", E = "", S = "VAL2", W = "VAL3" }
+text.N = "You're standing under the chair."
+text.E = "Another one of those trees."
+text.S = ""
+text.W = ""
+
+# MORNING (false awakening)
+[[node]]
+id = "FA_BED"
+zone = "FLAT"
+pos = [0.0, 0.45]
+mood = [0, -2]
+exits = { N = "!wake", E = "", S = "", W = "" }
+text.N = "The door. You could get up now."
+text.E = "Daylight."
+text.S = "Your bed."
+text.W = "The telly's off."
+
+# overlays painted on by the game
+# quads in world space, projected through every view that sees them
+[[anchor]]
+name = "floor_number"
+corners = [[-1.29, 1.95, 0.25], [-1.29, 1.95, 0.85], [-1.29, 1.35, 0.25], [-1.29, 1.35, 0.85]]
+
+[[anchor]]
+name = "floor_next"
+corners = [[-0.45, 0.35, 5.29], [0.45, 0.35, 5.29], [-0.45, -0.35, 5.29], [0.45, -0.35, 5.29]]
+
+[[anchor]]
+name = "caption"
+corners = [[1.29, 2.15, -1.0], [1.29, 2.15, -0.5], [1.29, 1.75, -1.0], [1.29, 1.75, -0.5]]
+
+# Dad's pages
+# view = the view the page lies in (GALLERY / SANDPIT: the raycast places).
+# at = where it lies in that place, if the default spot (2.2 m ahead, a bit
+# to the right, on the floor) is no good.
+[[page]]
+n = 1
+view = "SHED_DOOR_E"
+at = [2.15, 0.925, -2.2]
+text = """14 Oct 85
+Grey Panther De Ville left on the forecourt at about 4. Driver had a red coat on with the hood up. Never saw a face. Asked for the toilet key and walked off up the road. Never brought the key back.
+No plates. Pushed it round the back for now."""
+
+[[page]]
+n = 2
+view = "NA_HALL2_W"
+at = [-1.85, 0.016, 4.75]
+text = """2 Nov 85
+Police been. Wrote it all down and said keep it till someone claims it. Nobody will.
+Bonnet won't open. Wheel won't turn. There's no petrol cap, just the shape of one, like on a toy."""
+
+[[page]]
+n = 3
+view = "FR_HALL_N"
+at = [-3.6, 0.004, 3.4]
+text = """6 Jun 87
+Lights in the shed again, about two in the morning. Purple, flickering, maybe a minute. Thermometer by the door said three below and it's June.
+Kit says there was somebody in the back seat in a red hood. Told them it was my coat on the seat."""
+
+[[page]]
+n = 4
+view = "PO3_E"
+text = """20 Aug 90
+Something came out of it last night. Size of a cat. No eyes I could find. Smelled like the baths on Mill Lane.
+It was dead by the morning. Buried it by the fence. Kit asked why the shed smells of chlorine."""
+
+[[page]]
+n = 5
+view = "AE3_S"
+at = [5.45, 1.104, 4.62]
+text = """1 Jan 93
+Sat in it for an hour. Don't know why.
+Clock on the dash says ten past four. The second hand goes round but it never gets to eleven minutes past.
+Read the badge on the boot out loud. WESTWINDS. The back wall of the shed wasn't there for a second."""
+
+[[page]]
+n = 6
+view = "CI6_E"
+text = """Mar 97
+Kit sleepwalking again. Found them at the shed door at 3, talking to somebody. Said somebody in a red hood was asking the way.
+I said you're dreaming. Kit said then why are you here."""
+
+[[page]]
+n = 7
+view = "GALLERY"
+text = """Sep 99
+The thing behind the back wall goes a long way. I walked till the light ran out. There are faces in the walls. I think they're the people who got in it and didn't come back. I didn't recognise anyone.
+Not going in again."""
+
+[[page]]
+n = 8
+view = "VAL1_S"
+at = [-0.7, 0.004, -2.3]
+text = """Jun 01
+Doctor says the heart's fine for my age. Didn't tell him about the shed.
+Lights twice this month. Six below, in July.
+If that hood ever comes for Kit I'll put it in the crusher myself."""
+
+[[page]]
+n = 9
+view = "SANDPIT"
+text = """Nov 03
+Kit, if you've found these: I never found out what it is. Don't sell it. Don't sit in it long.
+The red coat on the hook is mine, not theirs. I bought it as near the same as I could get. I wore it every time I went in so it would know me. You can have it. Love, Dad."""

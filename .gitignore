@@ -1,0 +1,8 @@
+/build/
+/bin/
+/dist/
+__pycache__/
+*.mod
+~$*
+src/test/bin/
+src/test/obj/

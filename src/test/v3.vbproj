@@ -1,0 +1,4 @@
+<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType><RuntimeIdentifier>win-x64</RuntimeIdentifier><SelfContained>true</SelfContained><StartupObject>RunIt</StartupObject><TargetFramework>net8.0</TargetFramework>
+<OptionStrict>Off</OptionStrict><OptionExplicit>On</OptionExplicit><OptionInfer>On</OptionInfer><RootNamespace></RootNamespace><EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+<DefineConstants>VBA7=True,Win64=True,Mac=False</DefineConstants><NoWarn>$(NoWarn);40000;42016;42017;42018;42019;42020;42021;42022;42030;42104;42105;42106;42108;42109;42353;42354;42355</NoWarn><InvariantGlobalization>true</InvariantGlobalization></PropertyGroup>
+<ItemGroup><Compile Include="Shim.vb" /><Compile Include="Run.vb" /><Compile Include="v3/*.vb" /></ItemGroup></Project>
